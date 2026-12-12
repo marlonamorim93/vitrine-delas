@@ -1,0 +1,839 @@
+/* Reseta margens padrão e define fonte limpa para toda a aplicação */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fundo neutro quente que valoriza o contraste com borgonha e terracota */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #faf6f5;
+  color: #26161b;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Camada de fundo fixa na tela que não acompanha a rolagem */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/fundo-vitrine.jfif.jfif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Garante que o conteúdo fique acima da imagem de fundo fixa */
+.pagina > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Container principal da página */
+.pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra superior com navegação */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 36px;
+  background: #ffffff;
+  border-bottom: 1px solid #ead8d4;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.topo-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Estilo do título da marca no topo em tom borgonha */
+.marca-titulo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #881337;
+}
+
+/* Botão da logo no canto superior esquerdo */
+.botao-logo {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+/* Logo com o dobro do tamanho anterior no cabeçalho e efeito multiplicar */
+.logo-marca {
+  height: 108px;
+  width: auto;
+  max-width: 420px;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+/* Botão hambúrguer (visível apenas no mobile) */
+.botao-hamburguer {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid #e2c2ba;
+  background: #ffffff;
+  color: #881337;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.botao-hamburguer:hover {
+  background: #fdf2f4;
+  border-color: #881337;
+}
+
+/* Agrupa os links e botão Entrar no cabeçalho */
+.menu-topo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Estilo dos botões/links do menu superior */
+.link-topo {
+  background: none;
+  border: none;
+  color: #4a2b33;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link-topo:hover {
+  color: #c2410c;
+}
+
+/* Botão destacado de Entrar com borda borgonha */
+.botao-entrar {
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: 1px solid #881337;
+  background: #ffffff;
+  color: #881337;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-entrar:hover {
+  background: #fdf2f4;
+}
+
+/* Faixa da esteira de categorias */
+.secao-esteira {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #ead8d4;
+}
+
+/* Botões de seta nas pontas da esteira */
+.seta-esteira {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #e2c2ba;
+  background: #ffffff;
+  color: #881337;
+  font-size: 1.3rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.seta-esteira:hover {
+  background: #fff3ed;
+  border-color: #c2410c;
+  color: #c2410c;
+}
+
+/* Trilho horizontal deslizante das categorias (esconde barra de rolagem nativa) */
+.esteira-categorias {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 6px 4px;
+  scrollbar-width: none;
+  cursor: grab;
+  flex: 1;
+}
+
+.esteira-categorias::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cada botão de categoria na esteira */
+.item-categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 105px;
+  padding: 8px 10px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.item-categoria:hover {
+  transform: translateY(-2px);
+}
+
+.item-categoria:hover .icone-categoria {
+  background: #ffedd5;
+  color: #c2410c;
+  border-color: #f4c7b4;
+}
+
+.item-categoria:hover .rotulo-categoria {
+  color: #c2410c;
+}
+
+/* Destaca a categoria atualmente selecionada em borgonha */
+.item-categoria.ativa {
+  background: #fdf2f4;
+  border-bottom-color: #881337;
+}
+
+.item-categoria.ativa .icone-categoria {
+  background: #881337;
+  color: #ffffff;
+  border-color: #881337;
+  box-shadow: 0 0 0 3px rgba(136, 19, 55, 0.14), 0 6px 12px rgba(136, 19, 55, 0.22);
+  transform: translateY(-2px);
+}
+
+.item-categoria.ativa .rotulo-categoria {
+  color: #881337;
+  font-weight: 700;
+}
+
+.icone-categoria {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fdf2f4;
+  border: 1px solid #ead8d4;
+  color: #881337;
+  font-size: 1.5rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.rotulo-categoria {
+  font-size: 0.82rem;
+  text-align: center;
+  color: #3b2329;
+  transition: color 0.2s ease;
+}
+
+/* Seção principal com título e barra de busca */
+.hero {
+  max-width: 960px;
+  width: 100%;
+  margin: 52px auto 28px;
+  padding: 0 24px;
+}
+
+.hero-texto h1 {
+  font-size: 2.35rem;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #26161b;
+  margin-bottom: 14px;
+  max-width: 700px;
+}
+
+.destaque-hero {
+  color: #881337;
+}
+
+.hero-texto p {
+  font-size: 1.06rem;
+  line-height: 1.55;
+  color: #4a2f36;
+  margin-bottom: 26px;
+  max-width: 640px;
+}
+
+/* Caixa combinada de campo de texto + estado + cidade + botão Buscar */
+.caixa-busca {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 680px;
+  background: #ffffff;
+  border: 1px solid #e2c2ba;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(136, 19, 55, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.caixa-busca:focus-within {
+  border-color: #881337;
+  box-shadow: 0 6px 18px rgba(136, 19, 55, 0.14);
+}
+
+.campo-busca {
+  flex: 1;
+  min-width: 170px;
+  border: none;
+  padding: 14px 16px;
+  font-size: 1rem;
+  outline: none;
+  color: #26161b;
+}
+
+.caixa-busca select.campo-busca {
+  flex: 0 1 155px;
+  min-width: 130px;
+  border-left: 1px solid #ead8d4;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+/* Botão principal em borgonha com hover em terracota/vinho */
+.botao-buscar {
+  background: #881337;
+  color: #ffffff;
+  border: none;
+  padding: 0 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.botao-buscar:hover {
+  background: #c2410c;
+}
+
+/* Linha de sugestões logo abaixo da busca */
+.sugestoes {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: #5a3c43;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.link-sugestao {
+  background: #ffffff;
+  border: 1px solid #ead8d4;
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: #4a2b33;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 0.84rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.link-sugestao:hover {
+  background: #fff3ed;
+  border-color: #c2410c;
+  color: #c2410c;
+}
+
+/* Mensagem de feedback */
+.aviso {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto 20px;
+  padding: 12px 18px;
+  background: #fff3ed;
+  border: 1px solid #f4c7b4;
+  border-radius: 8px;
+  color: #7c2d12;
+}
+
+/* Painel de cadastro de novo serviço */
+.painel-cadastro {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto 28px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #ead8d4;
+}
+
+.painel-cadastro h2 {
+  margin-bottom: 16px;
+  font-size: 1.3rem;
+  color: #26161b;
+}
+
+.form-cadastro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.form-cadastro input,
+.form-cadastro select,
+.form-cadastro textarea {
+  padding: 10px 12px;
+  border: 1px solid #e2c2ba;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #26161b;
+}
+
+.form-cadastro textarea {
+  grid-column: 1 / -1;
+  min-height: 80px;
+}
+
+.acoes-form {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+}
+
+.botao-secundario {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid #e2c2ba;
+  background: #faf6f5;
+  color: #4a2b33;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.botao-secundario:hover {
+  background: #fff3ed;
+  border-color: #c2410c;
+  color: #c2410c;
+}
+
+/* Seção da vitrine de serviços */
+.vitrine {
+  max-width: 960px;
+  width: 100%;
+  margin: 12px auto 48px;
+  padding: 0 24px;
+  flex: 1;
+}
+
+.vitrine-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vitrine-titulo-grupo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.badge-filtro {
+  background: #fdf2f4;
+  color: #881337;
+  border: 1px solid #f3d5dc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.grade-servicos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 18px;
+}
+
+.cartao-servico {
+  background: #ffffff;
+  border: 1px solid #ead8d4;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 14px rgba(136, 19, 55, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cartao-servico:hover {
+  transform: translateY(-3px);
+  border-color: #d8b4ac;
+  box-shadow: 0 10px 22px rgba(136, 19, 55, 0.11);
+}
+
+.cartao-servico h3 {
+  font-size: 1.12rem;
+  line-height: 1.3;
+  color: #26161b;
+}
+
+.cartao-servico p {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #4a2f36;
+}
+
+.tag-categoria {
+  align-self: flex-start;
+  background: #ffedd5;
+  color: #9a3412;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.meta-servico {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #3b2329;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #f3e6e3;
+}
+
+.contato-servico {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #881337;
+  background: #fdf2f4;
+  border: 1px solid #f3d5dc;
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin-top: 2px;
+}
+
+/* Link clicável dentro do cartão para redirecionar ao login quando deslogada */
+.link-contato-login {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #881337;
+  background: #fdf2f4;
+  border: 1px solid #f3d5dc;
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin-top: 4px;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.link-contato-login:hover {
+  background: #fff3ed;
+  border-color: #c2410c;
+  color: #c2410c;
+}
+
+.sem-resultados {
+  color: #5a3c43;
+}
+
+/* Página exclusiva: Como funciona */
+.pagina-como-funciona {
+  max-width: 960px;
+  width: 100%;
+  margin: 36px auto 56px;
+  padding: 0 24px;
+  flex: 1;
+}
+
+.como-funciona-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.como-funciona-painel {
+  background: #ffffff;
+  border: 1px solid #ead8d4;
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 10px 28px rgba(136, 19, 55, 0.07);
+}
+
+.como-funciona-kicker {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #c2410c;
+  margin-bottom: 8px;
+}
+
+.como-funciona-painel h1 {
+  font-size: 2.05rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #881337;
+  margin-bottom: 16px;
+}
+
+.como-funciona-lead {
+  font-size: 1.04rem;
+  line-height: 1.68;
+  color: #3b2329;
+  margin-bottom: 30px;
+  max-width: 820px;
+}
+
+.como-funciona-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.como-funciona-card {
+  background: #faf6f5;
+  border: 1px solid #ead8d4;
+  border-top: 4px solid #881337;
+  border-radius: 12px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.como-funciona-card:hover {
+  transform: translateY(-3px);
+  border-top-color: #c2410c;
+  box-shadow: 0 8px 20px rgba(136, 19, 55, 0.08);
+}
+
+.como-funciona-passo {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #c2410c;
+  letter-spacing: 0.06em;
+}
+
+.como-funciona-card h2 {
+  font-size: 1.12rem;
+  line-height: 1.3;
+  color: #26161b;
+}
+
+.como-funciona-card p {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: #4a2f36;
+}
+
+/* Rodapé */
+.rodape {
+  background: #ffffff;
+  border-top: 1px solid #ead8d4;
+  padding: 24px 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: #5a3c43;
+}
+
+.rodape-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 460px;
+}
+
+.rodape-bloco strong {
+  color: #881337;
+  font-size: 0.94rem;
+}
+
+.rodape-bloco-direita {
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .topo {
+    padding: 12px 16px;
+    gap: 0;
+  }
+
+  .topo-barra {
+    width: 100%;
+  }
+
+  .logo-marca {
+    height: 68px;
+    max-width: 220px;
+  }
+
+  .botao-hamburguer {
+    display: inline-flex;
+  }
+
+  .menu-topo {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #ead8d4;
+  }
+
+  .menu-topo.aberto {
+    display: flex;
+  }
+
+  .menu-topo .link-topo {
+    text-align: left;
+    padding: 10px 8px;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+
+  .menu-topo .link-topo:hover {
+    background: #fdf2f4;
+  }
+
+  .menu-topo .botao-entrar {
+    width: 100%;
+    text-align: center;
+    padding: 10px 14px;
+    margin-top: 4px;
+  }
+
+  .secao-esteira {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .seta-esteira {
+    width: 30px;
+    height: 30px;
+    font-size: 1.15rem;
+  }
+
+  .esteira-categorias {
+    gap: 12px;
+  }
+
+  .item-categoria {
+    min-width: 86px;
+    padding: 6px 6px;
+  }
+
+  .hero {
+    margin: 28px auto 20px;
+    padding: 0 16px;
+  }
+
+  .hero-texto h1 {
+    font-size: 1.65rem;
+    line-height: 1.22;
+  }
+
+  .hero-texto p {
+    font-size: 0.96rem;
+    margin-bottom: 20px;
+  }
+
+  .aviso {
+    width: calc(100% - 32px);
+    margin: 12px auto 8px;
+  }
+
+  .vitrine {
+    padding: 0 16px;
+    margin-bottom: 32px;
+  }
+
+  .rodape {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .caixa-busca {
+    flex-direction: column;
+  }
+
+  .caixa-busca select.campo-busca {
+    flex: 1 1 auto;
+    border-left: none;
+    border-top: 1px solid #ead8d4;
+  }
+
+  .caixa-busca .botao-buscar {
+    padding: 12px 20px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .como-funciona-painel {
+    padding: 24px 18px;
+  }
+
+  .como-funciona-painel h1 {
+    font-size: 1.65rem;
+  }
+
+  .rodape-bloco-direita {
+    text-align: left;
+  }
+}
