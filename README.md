@@ -1,16 +1,15 @@
-# React + Vite
+Vitrine Delas — Plataforma de Serviços Exclusiva para Mulheres
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Projeto de Conclusão de Curso (TCC) desenvolvido para conectar mulheres prestadoras de serviços a clientes mulheres.
 
-Currently, two official plugins are available:
+Vídeo de Demonstração
+Assista ao funcionamento completo do sistema (frontend + backend):
+Clique aqui para assistir à demonstração em vídeo https://www.youtube.com/watch?v=5TpG2WtwISE
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Repositórios do Projeto
+* **Frontend (React + Vite):** https://github.com/marlonamorim93/vitrine-delas
+* **Backend (Java + Spring Boot):** https://github.com/marlonamorim93/vitrine-delas-backend
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Como executar localmente
+1. **Backend:** Abra o projeto `vitrine-delas-backend` na sua IDE Java (ou rode `./mvnw spring-boot:run`) para iniciar a API na porta `8080`.
+2. **Frontend:** Na pasta do projeto `vitrine-delas`, execute `npm install` e depois `npm run dev` para abrir a aplicação no navegador.
