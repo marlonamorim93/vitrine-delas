@@ -1,15 +1,21 @@
-Vitrine Delas — Plataforma de Serviços Exclusiva para Mulheres
+# Vitrine Delas — Frontend
 
-Projeto de Conclusão de Curso (TCC) desenvolvido para conectar mulheres prestadoras de serviços a clientes mulheres.
+Plataforma web voltada para conectar prestadoras de serviço a clientes, desenvolvida como projeto de conclusão da formação Full Stack (Recode).
 
-Vídeo de Demonstração
-Assista ao funcionamento completo do sistema (frontend + backend):
-Clique aqui para assistir à demonstração em vídeo https://www.youtube.com/watch?v=5TpG2WtwISE
+## Demo
+- **Vídeo completo (Frontend + Backend):** https://www.youtube.com/watch?v=5TpG2WtwISE
+- **Repositório Backend (Java + Spring Boot):** https://github.com/marlonamorim93/vitrine-delas-backend
 
-Repositórios do Projeto
-* **Frontend (React + Vite):** https://github.com/marlonamorim93/vitrine-delas
-* **Backend (Java + Spring Boot):** https://github.com/marlonamorim93/vitrine-delas-backend
+## Stack
+- React + Vite
+- JavaScript, HTML5 e CSS3
 
-Como executar localmente
-1. **Backend:** Abra o projeto `vitrine-delas-backend` na sua IDE Java (ou rode `./mvnw spring-boot:run`) para iniciar a API na porta `8080`.
-2. **Frontend:** Na pasta do projeto `vitrine-delas`, execute `npm install` e depois `npm run dev` para abrir a aplicação no navegador.
+## Como executar localmente
+
+Pré-requisitos: Node.js instalado.
+
+```bash
+git clone [https://github.com/marlonamorim93/vitrine-delas.git](https://github.com/marlonamorim93/vitrine-delas.git)
+cd vitrine-delas
+npm install
+npm run dev
