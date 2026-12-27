@@ -1,5 +1,3 @@
-# Vitrine Delas — Frontend
-
 Plataforma web voltada para conectar prestadoras de serviço a clientes, desenvolvida como projeto de conclusão da formação Full Stack (Recode).
 
 ## Demo
